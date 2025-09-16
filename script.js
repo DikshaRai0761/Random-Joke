@@ -38,6 +38,7 @@ function getJoke() {
 }
 
 // 🎊 Emoji Rain Function
+// ...existing code...
 function startEmojiRain() {
   const emojis = ["😂", "🤣", "😆", "😹", "😜", "😄", "😁"];
   const emojiCount = 40; // Number of emojis each time
@@ -45,18 +46,21 @@ function startEmojiRain() {
   for (let i = 0; i < emojiCount; i++) {
     const emoji = document.createElement("div");
     emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.classList.add("emoji"); // Add the emoji class
     emoji.style.position = "fixed";
     emoji.style.left = Math.random() * 100 + "vw";
     emoji.style.top = "-2em";
     emoji.style.fontSize = `${1 + Math.random() * 2}rem`; // Random font size
     emoji.style.zIndex = 9999;
-    emoji.style.animation = "emojiFall 2s linear";
+    emoji.style.animation = "emoji-fall 2s linear"; // Correct animation name
     emoji.style.pointerEvents = "none"; // Don't block UI clicks
 
-    document.body.appendChild(emoji);
+    document.body.append(emoji);
 
     setTimeout(() => {
       emoji.remove();
     }, 2000);
   }
 }
+// ...existing code...
+
