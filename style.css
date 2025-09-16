@@ -1,66 +1,96 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap');
+
 body {
   margin: 0;
-  padding: 0;
-  background: #ffcc00; /* Haldi Yellow */
-  font-family: 'Segoe UI', sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   height: 100vh;
-  overflow: hidden;
-  position: relative;
+  background: linear-gradient(135deg, #FFD600 0%, #FFB300 100%);
+  font-family: 'Fredoka', Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position:relative;
+  top:0px;
 }
 
 .container {
-  background: #fff8e1; /* Soft cream for contrast */
-  padding: 40px;
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  background: #fffbe9;
+  border-radius: 30px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  padding: 3rem 4rem;
   text-align: center;
-  width: 90%;
-  max-width: 450px;
-  z-index: 1;
-  position: relative;
+  min-width: 500px;
+  max-width: 500px;
+  margin: auto;
+  transition: box-shadow 0.3s;
+}
+
+.container:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.22);
 }
 
 h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #a67c00;
+  margin-bottom: 1.2rem;
+  letter-spacing: 1px;
+}
+
+h1 span {
   font-size: 2rem;
-  color: #4e3300; /* Dark brown */
-  margin-bottom: 20px;
 }
 
 #joke {
-  font-size: 1.1rem;
-  margin-bottom: 25px;
-  color: #5e4400;
-  min-height: 80px;
+  font-size: 1.3rem;
+  color: #7c5e00;
+  margin-bottom: 2rem;
+  min-height: 48px;
+  transition: color 0.2s;
 }
 
 button {
-  background-color: #ffaa00; /* Deeper Haldi Yellow */
-  border: none;
-  padding: 12px 24px;
-  font-size: 1rem;
-  border-radius: 25px;
-  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #FFD600 0%, #FFB300 100%);
   color: #fff;
-  font-weight: bold;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  border: none;
+  border-radius: 30px;
+  padding: 0.8rem 2.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255, 179, 0, 0.18);
+  transition: background 0.2s, transform 0.2s;
+  outline: none;
 }
 
 button:hover {
-  background-color: #ff9800;
+  background: linear-gradient(90deg, #FFB300 0%, #FFD600 100%);
   transform: scale(1.05);
 }
 
-/* Emoji fall animation */
-@keyframes emojiFall {
-  0% {
-    transform: translateY(-2em);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100vh);
-    opacity: 0;
-  }
+#emoji-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 10;
 }
+
+/* Emoji rain animation */
+.emoji {
+  position: absolute;
+  font-size: 2.2rem;
+  animation: emoji-fall 1.8s linear forwards;
+}
+
+@keyframes emoji-fall {
+  0% { opacity: 1; transform: translateY(-40px) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(90vh) scale(1.2); }
+}
+/* ...existing code... */
+
+
